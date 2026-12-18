@@ -78,11 +78,11 @@ jobs:
         blas: [openblas, accelerate]
         python: ["3.12", "3.13", "3.14"]
         #aarch64: ["8a", "8.1a", "8.2a", "8.3a", "8.4a", "8.5a"]
-        plat: [ubuntu-22.04-arm, macos-14]
+        plat: [ubuntu-22.04-arm, macos-15]
         exclude:
           - plat: ubuntu-22.04-arm
             blas: accelerate
-          - plat: macos-14
+          - plat: macos-15
             blas: openblas
 
     steps:
