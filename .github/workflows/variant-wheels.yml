@@ -27,7 +27,7 @@ jobs:
       # Ensure that a wheel builder finishes even if another fails
       fail-fast: false
       matrix:
-        blas: [openblas, accelerate, mkl]
+        blas: [openblas, openblas64, accelerate, mkl]
         python: ["3.12", "3.13", "3.14", "3.15-dev"]
         plat: [ubuntu-22.04, macos-15-intel]
         include:
@@ -37,6 +37,9 @@ jobs:
           - plat: ubuntu-22.04
             blas: mkl
             x86_64: v4
+          - plat: ubuntu-22.04
+            blas: openblas64
+            x86_64: v3
         exclude:
           - plat: ubuntu-22.04
             blas: accelerate

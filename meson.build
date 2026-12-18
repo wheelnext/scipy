@@ -29,6 +29,9 @@ foreach variant_meta : get_option('variant')
   endif
   if split_meta[0].strip() == 'blas_lapack' and split_meta[1].strip() == 'provider'
     blas_variant = split_meta[2].strip()
+    if blas_variant == 'openblas64'
+      blas_variant = 'scipy-openblas'
+    endif
   elif split_meta[0].strip() == 'x86_64' and split_meta[1].strip() == 'level'
     if host_machine.cpu_family() != 'x86_64'
       error('Variant valid only on x86_64: ' + variant_meta)

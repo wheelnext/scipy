@@ -40,7 +40,12 @@ if [[ "$INSTALL_OPENBLAS" = "true" ]] ; then
     echo pkgconf_path is $pkgconf_path, OPENBLAS is ${OPENBLAS}
     rm -rf $pkgconf_path
     mkdir -p $pkgconf_path
-    python -m pip install -r $PROJECT_DIR/requirements/openblas.txt
+    if [[ ${BLAS} == openblas64 ]]; then
+        OPENBLAS=openblas64
+        python -m pip install -r $PROJECT_DIR/requirements/openblas64.txt
+    else
+        python -m pip install -r $PROJECT_DIR/requirements/openblas.txt
+    fi
     python -c "import scipy_${OPENBLAS}; print(scipy_${OPENBLAS}.get_pkg_config())" > $pkgconf_path/scipy-openblas.pc
 
     if [[ $RUNNER_OS == "macOS" ]]; then

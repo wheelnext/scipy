@@ -147,6 +147,10 @@ blas_lapack = {provider = ["accelerate"]}
 [variant.variants.openblas]
 blas_lapack = {provider = ["openblas"]}
 
+[variant.variants.x8664v3_openblas64]
+blas_lapack = {provider = ["openblas64"]}
+x86_64 = {level = ["v3"]}
+
 [variant.variants.mkl]
 blas_lapack = {provider = ["mkl"]}
 

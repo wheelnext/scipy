@@ -6,7 +6,7 @@ pip config set global.extra-index-url https://pypi.anaconda.org/mgorny/simple
 
 LABEL=${BLAS:-openblas}
 case ${BLAS:-openblas} in
-	openblas)
+	openblas|openblas64)
 		export PKG_CONFIG_PATH=${PWD}
 		;;
 	mkl)
@@ -16,7 +16,7 @@ case ${BLAS:-openblas} in
 esac
 
 if [ -n "${X8664}" ]; then
-	LABEL=x8664v4_${LABEL}
+	LABEL=x8664${X8664}_${LABEL}
 fi
 
 set -- "${@}" "-Cvariant-label=${LABEL}"
