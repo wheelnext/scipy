@@ -8,6 +8,7 @@ LABEL=${BLAS:-openblas}
 case ${BLAS:-openblas} in
 	openblas|openblas64)
 		export PKG_CONFIG_PATH=${PWD}
+		export LDFLAGS="$LDFLAGS -Wl,-rpath,\$ORIGIN/../../scipy_${BLAS}/lib"
 		;;
 	mkl)
 		pip install mkl-devel
@@ -17,6 +18,9 @@ esac
 
 if [ -n "${X8664}" ]; then
 	LABEL=x8664${X8664}_${LABEL}
+fi
+if [ -n "${AARCH64}" ]; then
+	LABEL=armv${AARCH64}_${LABEL}
 fi
 
 set -- "${@}" "-Cvariant-label=${LABEL}"
@@ -41,7 +45,7 @@ old_name=${1#*/}
 mv "${1}" "${1%-*}.whl"
 
 if grep -q Ubuntu /etc/os-release; then
-	auditwheel repair --exclude 'libmkl*' dist/*.whl
+	auditwheel repair --exclude 'libmkl*' --exclude 'libiomp*' --exclude 'libscipy_openblas*' dist/*.whl
 	mv wheelhouse/*.whl "wheelhouse/${old_name}"
 else
 	delocate-wheel -w wheelhouse dist/*.whl
