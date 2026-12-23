@@ -91,6 +91,7 @@ jobs:
         env:
           PLAT: linux_aarch64
           BLAS: ${{ matrix.blas }}
+          AARCH64: ${{ matrix.aarch64 }}
         run: bash build-variants.sh -Ccompile-args=-v
 
       - uses: actions/upload-artifact@v4
